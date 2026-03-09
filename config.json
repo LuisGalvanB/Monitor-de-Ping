@@ -1,0 +1,55 @@
+{
+  "alert": {
+    "sound": true,
+    "popup": true,
+    "file_log": true
+  },
+  "profiles": {
+    "critico": {
+      "interval_sec": 5,
+      "failure_threshold": 1
+    },
+    "alto": {
+      "interval_sec": 10,
+      "failure_threshold": 2
+    },
+    "medio": {
+      "interval_sec": 20,
+      "failure_threshold": 3
+    },
+    "bajo": {
+      "interval_sec": 60,
+      "failure_threshold": 5
+    }
+  },
+  "hosts": [
+    {
+      "name": "8.8.8.8",
+      "profile": "critico"
+    },
+    {
+      "name": "1.1.1.1",
+      "profile": "alto"
+    },
+    {
+      "name": "cloudflare.com",
+      "profile": "medio"
+    }
+  ],
+  "notifications": {
+    "email_enabled": false,
+    "webhook_enabled": false,
+    "email": {
+      "smtp_server": "smtp.office365.com",
+      "smtp_port": 587,
+      "use_tls": true,
+      "from": "",
+      "to": [],
+      "env_user_var": "SMTP_USER",
+      "env_pass_var": "SMTP_PASS"
+    },
+    "webhook": {
+      "url": ""
+    }
+  }
+}
